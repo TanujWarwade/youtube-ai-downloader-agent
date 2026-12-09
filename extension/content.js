@@ -23,7 +23,7 @@ function ensureFloatingButton() {
   const fab = document.createElement("button");
   fab.id = "yt-ai-fab";
   fab.className = "yt-ai-fab";
-  fab.title = "AI Downloader";
+  fab.title = "TubeBot AI";
   fab.innerHTML = "🤖";
   fab.onclick = () => openAgentPanel();
   document.body.appendChild(fab);
@@ -63,7 +63,7 @@ function openAgentPanel(existingJobId = null) {
     panel.className = "yt-ai-panel";
     panel.innerHTML = `
       <div class="yt-ai-panel-header">
-        <div class="yt-ai-panel-title">🤖 AI Downloader</div>
+        <div class="yt-ai-panel-title">🤖 TubeBot AI</div>
         <button id="yt-ai-close-btn" class="yt-ai-close-btn" title="Minimize">✕</button>
       </div>
       <div id="yt-ai-song-title" class="yt-ai-song-title"></div>

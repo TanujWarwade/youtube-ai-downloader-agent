@@ -33,8 +33,8 @@ def run_cli(url_arg: str | None = None) -> None:
 
 def run_streamlit() -> None:
     """Run the agent with a live Streamlit UI."""
-    st.set_page_config(page_title="AI Browser Downloader", page_icon="🎵", layout="centered")
-    st.title("🎵 YouTube-to-MP3 AI Browser Agent")
+    st.set_page_config(page_title="TubeBot AI", page_icon="🎵", layout="centered")
+    st.title("🎵 TubeBot AI")
     st.caption("Powered by Playwright + Gemini ReAct Loop")
 
     if "logs" not in st.session_state:

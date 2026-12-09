@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "YouTube AI MP3 Downloader",
+  "name": "TubeBot AI",
   "version": "1.0",
   "description": "Adds an AI Download MP3 button directly on YouTube powered by Playwright + Gemini.",
   "permissions": ["activeTab"],
@@ -10,7 +10,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "YouTube AI Downloader"
+    "default_title": "TubeBot AI"
   },
   "content_scripts": [
     {

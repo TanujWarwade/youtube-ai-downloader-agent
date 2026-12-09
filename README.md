@@ -1,4 +1,4 @@
-# 🤖 YouTube AI Downloader Agent (Playwright + Gemini + Chrome Extension)
+# 🤖 TubeBot AI (Playwright + Gemini + Chrome Extension)
 
 An AI-powered Browser Automation Agent that downloads YouTube songs/videos in **MP3** or **MP4** using **Playwright**, **Google Gemini**, and a **Chrome Extension** that integrates directly into YouTube.
 
