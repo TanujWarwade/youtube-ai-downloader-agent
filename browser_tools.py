@@ -108,7 +108,7 @@ class BrowserController:
 
         js_script = """
         () => {
-            const selectors = 'input, button, a, select, [role="button"], [role="combobox"], [role="option"], [type="submit"], .select-selected, .select-items div';
+            const selectors = 'input, button, a, select, [role="button"], [role="combobox"], [role="option"], [type="submit"], .select-selected, .select-items div, [id$="-select-display"], [class*="-select-options"]';
             const nodes = Array.from(document.querySelectorAll(selectors));
             const elements = [];
             let idx = 0;

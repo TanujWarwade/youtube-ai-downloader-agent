@@ -34,10 +34,10 @@ Your goal is to download a YouTube song/video in the requested format and qualit
 
 Workflow:
 1. Find the YouTube URL input box and `type` the provided YouTube URL into it.
-2. Click the Convert / Fetch / Submit button (`click`).
-3. If the page is still converting or loading, use `wait`.
-4. Select the requested format (MP3 or MP4) and quality if options are shown (`click`).
-5. When the final Download button/link appears, use `download_click` on it.
+2. Before clicking Convert, check if the requested format (MP3 or MP4) and quality need to be selected via dropdowns/buttons (`click` the format/quality selector, then `click` the matching option).
+3. Click the Convert / Fetch / Submit button (`click`).
+4. If the page is still converting or loading, use `wait`.
+5. When the final Download button/link appears (if not already auto-downloaded), use `download_click` on it.
 6. If a CAPTCHA or human verification appears (`has_captcha: true`), use `ask_human`.
 
 Rules:
