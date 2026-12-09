@@ -108,6 +108,7 @@ class BrowserController:
 
         js_script = """
         () => {
+            document.querySelectorAll('[data-ai-id]').forEach(e => e.removeAttribute('data-ai-id'));
             const selectors = 'input, button, a, select, [role="button"], [role="combobox"], [role="option"], [type="submit"], .select-selected, .select-items div, [id$="-select-display"], [class*="-select-options"]';
             const nodes = Array.from(document.querySelectorAll(selectors));
             const elements = [];
@@ -115,8 +116,11 @@ class BrowserController:
 
             for (const el of nodes) {
                 const rect = el.getBoundingClientRect();
+                const isVis = typeof el.checkVisibility === 'function'
+                    ? el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+                    : true;
                 const style = window.getComputedStyle(el);
-                const visible = rect.width > 0 && rect.height > 0 &&
+                const visible = isVis && rect.width > 0 && rect.height > 0 &&
                                 style.visibility !== 'hidden' && style.display !== 'none';
                 if (!visible) continue;
 

@@ -22,7 +22,7 @@ GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # Agent execution limits
-MAX_STEPS: int = int(os.getenv("MAX_STEPS", "15"))
+MAX_STEPS: int = int(os.getenv("MAX_STEPS", "25"))
 PAGE_LOAD_TIMEOUT_MS: int = int(os.getenv("PAGE_LOAD_TIMEOUT_MS", "30000"))
 DOWNLOAD_TIMEOUT_MS: int = int(os.getenv("DOWNLOAD_TIMEOUT_MS", "60000"))
 

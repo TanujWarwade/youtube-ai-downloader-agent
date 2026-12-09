@@ -125,6 +125,9 @@ class YouTubeDownloadAgent:
             self.browser.start(target_website)
 
             for step in range(1, MAX_STEPS + 1):
+                if self.browser._active_downloads > 0:
+                    self.log("[Download] Download in progress, waiting for completion...")
+                    self.browser.wait_for_downloads(timeout_sec=90)
                 if self.browser.last_downloaded_file:
                     saved_file = str(self.browser.last_downloaded_file)
                     self.log(f"[Success] Captured download: {saved_file}")
@@ -157,7 +160,7 @@ class YouTubeDownloadAgent:
                         self.log(f"[Observation] {obs}")
                         break
                     elif decision.action == "wait":
-                        obs = self.browser.wait_seconds(3)
+                        obs = self.browser.wait_seconds(5)
                     elif decision.action == "ask_human":
                         self.hitl_callback(decision.text or "Manual intervention requested.")
                         obs = "Human resolved the prompt."
