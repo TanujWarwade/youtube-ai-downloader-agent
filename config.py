@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Target converter website (easily configurable)
-TARGET_WEBSITE_URL: str = os.getenv("TARGET_WEBSITE_URL", "https://cnvmp3.com/")
+TARGET_WEBSITE_URL: str = os.getenv("TARGET_WEBSITE_URL", "https://y2mate.tw/")
 
 # Local folder where downloaded songs will be saved
 DOWNLOAD_FOLDER: Path = Path(os.getenv("DOWNLOAD_FOLDER", Path.cwd() / "downloads"))

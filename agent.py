@@ -16,16 +16,16 @@ from config import GEMINI_API_KEY, GEMINI_MODEL, MAX_STEPS, TARGET_WEBSITE_URL
 class AgentAction(BaseModel):
     """Structured output schema for the Gemini planner."""
     thought: str = Field(description="Brief reasoning about the current page state and next step.")
-    action: Literal["type", "click", "download_click", "wait", "ask_human", "done"] = Field(
+    action: Literal["type", "click", "select", "download_click", "wait", "ask_human", "done"] = Field(
         description="The next action to execute."
     )
     element_id: Optional[int] = Field(
         default=None,
-        description="The numeric `id` of the target element for type, click, or download_click."
+        description="The numeric `id` of the target element for type, click, select, or download_click."
     )
     text: Optional[str] = Field(
         default=None,
-        description="Text to type when action is 'type', or message when action is 'ask_human' or 'done'."
+        description="Text to type for 'type', option label/value for 'select', or message for 'ask_human'/'done'."
     )
 
 
@@ -34,8 +34,10 @@ Your goal is to download a YouTube song/video in the requested format and qualit
 
 Workflow:
 1. Find the YouTube URL input box and `type` the provided YouTube URL into it.
-2. Before clicking Convert, check if the requested format (MP3 or MP4) and quality need to be selected via dropdowns/buttons (`click` the format/quality selector, then `click` the matching option).
-3. Click the Convert / Fetch / Submit button (`click`).
+2. Before clicking Convert/Download, check if the requested format (MP3 or MP4) and quality need to be selected:
+   - For `<select>` elements (`tag: "select"`), use `select` with `element_id` and `text` (e.g. `"MP4"`, `"1080p"`, `"320k"`).
+   - For custom div/button dropdowns, use `click` on the dropdown and then `click` on the matching option.
+3. Click the Convert / Fetch / Submit / Download button (`click`).
 4. If the page is still converting or loading, use `wait`.
 5. When the final Download button/link appears (if not already auto-downloaded), use `download_click` on it.
 6. If a CAPTCHA or human verification appears (`has_captcha: true`), use `ask_human`.
@@ -153,6 +155,8 @@ class YouTubeDownloadAgent:
                         obs = self.browser.type_text(decision.element_id, decision.text or youtube_url)
                     elif decision.action == "click" and decision.element_id is not None:
                         obs = self.browser.click_element(decision.element_id)
+                    elif decision.action == "select" and decision.element_id is not None:
+                        obs = self.browser.select_option(decision.element_id, decision.text or "")
                     elif decision.action == "download_click" and decision.element_id is not None:
                         path = self.browser.click_and_download(decision.element_id)
                         saved_file = str(path)

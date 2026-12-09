@@ -172,6 +172,29 @@ class BrowserController:
         self.page.wait_for_timeout(1500)
         return f"Clicked element [{element_id}]."
 
+    def select_option(self, element_id: int, option_text: str) -> str:
+        """Select an option in a native <select> element by matching label or value."""
+        assert self.page is not None
+        locator = self.page.locator(f'[data-ai-id="{element_id}"]').first
+        # Find the closest matching option text/value inside the <select>
+        matched_value = locator.evaluate(
+            """(sel, target) => {
+                const t = target.toLowerCase().replace('kbps', 'k').trim();
+                const opts = Array.from(sel.options);
+                const exact = opts.find(o => o.text.trim().toLowerCase() === t || o.value.trim().toLowerCase() === t);
+                if (exact) return exact.value;
+                const partial = opts.find(o => o.text.trim().toLowerCase().includes(t) || t.includes(o.text.trim().toLowerCase()));
+                return partial ? partial.value : null;
+            }""",
+            option_text,
+        )
+        if matched_value is not None:
+            locator.select_option(value=matched_value, timeout=5000)
+        else:
+            locator.select_option(label=option_text, timeout=5000)
+        self.page.wait_for_timeout(800)
+        return f"Selected '{option_text}' in element [{element_id}]."
+
     def click_and_download(self, element_id: int) -> Path:
         """Click a download trigger and capture the resulting file via expect_download()."""
         assert self.page is not None
