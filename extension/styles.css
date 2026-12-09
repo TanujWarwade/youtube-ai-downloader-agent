@@ -1,0 +1,179 @@
+/* Floating AI Agent Icon on YouTube */
+.yt-ai-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: linear-gradient(135deg, #ff0050, #7928ca);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 0, 80, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.yt-ai-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(121, 40, 202, 0.55);
+}
+
+/* Compact AI Agent Panel on YouTube */
+.yt-ai-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 280px;
+  background: #141418;
+  color: #f4f4f5;
+  border: 1px solid #2e2e38;
+  border-radius: 14px;
+  padding: 14px;
+  z-index: 99999;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.yt-ai-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.yt-ai-song-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e7;
+  background: #1c1c22;
+  border: 1px solid #2e2e38;
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+}
+
+.yt-ai-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.yt-ai-close-btn {
+  background: none;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+}
+
+.yt-ai-close-btn:hover {
+  color: #ffffff;
+}
+
+.yt-ai-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.yt-ai-fmt-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #2e2e38;
+  border-radius: 8px;
+  background: #1c1c22;
+  color: #a1a1aa;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.yt-ai-fmt-btn.active {
+  background: #ff005022;
+  border-color: #ff0050;
+  color: #ffffff;
+}
+
+.yt-ai-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #2e2e38;
+  background: #1c1c22;
+  color: #ffffff;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.yt-ai-run-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff0050, #7928ca);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.yt-ai-run-btn:disabled {
+  opacity: 0.95;
+  cursor: not-allowed;
+  background: #23232c;
+}
+
+.yt-ai-btn-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(135deg, #ff0050, #7928ca);
+  transition: width 0.35s ease;
+  z-index: 0;
+}
+
+.yt-ai-btn-label {
+  position: relative;
+  z-index: 1;
+}
+
+.yt-ai-status-text {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #a1a1aa;
+  text-align: center;
+  word-break: break-word;
+}
+
+.yt-ai-resume-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 700;
+  cursor: pointer;
+}
